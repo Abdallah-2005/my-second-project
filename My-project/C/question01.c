@@ -1,19 +1,24 @@
-#include <stdio.h>
 
+#include <stdio.h>
 int main()
 {
-    int sayi, a, b, c, ters;
+    int sayi, son, basamak, adet = 0;
 
     printf("Bir sayi giriniz: ");
     scanf("%d", &sayi);
 
-    a = sayi % 10;
-    b = (sayi / 10) % 10;
-    c = sayi / 100;
+    son = sayi % 10;
+    while (sayi != 0)
+    {
+        basamak = sayi % 10;
 
-    ters = a * 100 + b * 10 + c;
-
-    printf("Toplam: %d", sayi + ters);
+        if (basamak == son)
+        {
+            adet++;
+        }
+        sayi = sayi / 10;
+    }
+    printf("son: %d  number : %d", son, adet);
 
     return 0;
 }
