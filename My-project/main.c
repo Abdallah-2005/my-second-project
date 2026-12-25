@@ -1,24 +1,41 @@
 #include <stdio.h>
 
+int kontrol(int a)
+{
+    if (a > 0)
+    {
+        return 1;
+    }
+    else if (a < 0)
+    {
+        return -1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
 int main()
 {
-    int N;
-    printf("Enter the number : \n");
-    scanf("%d", &N);
-    for (int i = 1; i <= N; i++)
+    int a;
+    printf(" sayi : \n");
+    scanf("%d", &a);
+
+    int sonuc;
+
+    sonuc = kontrol(a);
+    if (sonuc == 1)
     {
-        for (int j = 1; j <= N; j++)
-        {
-            if (i == j || i == 1 || i == N || j == 1 || j == N || i + j == N + 1)
-            {
-                printf("* ");
-            }
-            else
-            {
-                printf("  ");
-            }
-        }
-        printf("\n");
+        printf("Pozitif");
+    }
+    else if (sonuc == -1)
+    {
+        printf("Negatif");
+    }
+    else
+    {
+        printf("sifir");
     }
 
     return 0;
