@@ -1,42 +1,27 @@
+
+// son numara ne?
+// kaç kere tekrar oldu?
+
 #include <stdio.h>
-
-int kontrol(int a)
-{
-    if (a > 0)
-    {
-        return 1;
-    }
-    else if (a < 0)
-    {
-        return -1;
-    }
-    else
-    {
-        return 0;
-    }
-}
-
 int main()
 {
-    int a;
-    printf(" sayi : \n");
-    scanf("%d", &a);
+    int sayi, son, basamak, adet = 0;
 
-    int sonuc;
+    printf("Bir sayi giriniz: ");
+    scanf("%d", &sayi);
 
-    sonuc = kontrol(a);
-    if (sonuc == 1)
+    son = sayi % 10;
+    while (sayi != 0)
     {
-        printf("Pozitif");
+        basamak = sayi % 10;
+
+        if (basamak == son)
+        {
+            adet++;
+        }
+        sayi = sayi / 10;
     }
-    else if (sonuc == -1)
-    {
-        printf("Negatif");
-    }
-    else
-    {
-        printf("sifir");
-    }
+    printf("son: %d  number : %d", son, adet);
 
     return 0;
 }
